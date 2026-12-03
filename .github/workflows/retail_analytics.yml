@@ -1,0 +1,23 @@
+
+name: Retail Analytics CI
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display project files
+        run: |
+          echo "Retail Analytics workflow started"
+          echo "Checking SQL files..."
+          find . -name "*.sql"
+          echo "Workflow completed successfully"
